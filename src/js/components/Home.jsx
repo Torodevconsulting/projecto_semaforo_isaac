@@ -23,13 +23,17 @@ function TrafficLight() {
     if (intervalRef.current) clearInterval(intervalRef.current);
 
     intervalRef.current = setInterval(() => {
-      setCountdown((prev) => prev - 1);
+      setCountdown((prev) => {
+        console.log("tick, prev:", prev);
+        return prev <= 1 ? 0 : prev - 1;
+        });
     }, 1000);
 
     return () => clearInterval(intervalRef.current);
   }, [color]);
 
   useEffect(() => {
+    console.log("countdown actual:", countdown);
     if (countdown <= 0) {
       clearInterval(intervalRef.current);
       const currentIndex = colors.indexOf(color);
